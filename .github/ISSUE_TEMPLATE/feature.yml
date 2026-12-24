@@ -1,0 +1,15 @@
+name: 功能建议
+description: 描述你希望改善的工作流程
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 当前场景和遇到的困难
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样操作，如何判断改善
+    validations:
+      required: true

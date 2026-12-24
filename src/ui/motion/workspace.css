@@ -1,0 +1,107 @@
+/* Shared feedback for the initial snapshot, history and local operations. */
+.s-loading-label { display: inline-flex; align-items: center; gap: 8px; line-height: inherit; }
+.s-signal { display: inline-flex; align-items: center; gap: 3px; width: var(--icon-sm); height: var(--icon-sm); justify-content: center; }
+.s-signal i { width: 2px; height: 10px; background: currentColor; border-radius: 2px; }
+.s-signal i:nth-child(2) { height: var(--icon-sm); }
+.s-workspace-loading .sp-left-pane { width: 348px; padding: 28px var(--sidebar-inset); gap: 24px; }
+.s-workspace-label { display: grid; justify-items: center; gap: 16px; margin: auto; color: var(--text-2); font-size: var(--text-md); line-height: var(--leading-md); --triad-beam: currentColor; }
+.s-skeleton-models { display: flex; justify-content: space-around; padding-block: 4px 20px; }
+.s-skeleton-models i { width: var(--icon-lg); height: var(--icon-lg); border-radius: 50%; }
+.s-skeleton-search { height: 28px; border-radius: 9px; flex: none; }
+.s-conversation-loading { padding: 24px 4px; color: var(--text-2); font-size: var(--text-md); line-height: var(--leading-md); }
+.s-conversation-loading .s-skeleton-lines { margin: 22px 0 32px 24px; gap: 15px; }
+.s-skeleton-lines { display: grid; gap: 10px; }
+.s-skeleton-lines i { display: block; height: 9px; width: 93%; border-radius: 5px; }
+.s-skeleton-lines i:nth-child(2) { width: 84%; }
+.s-skeleton-lines i:last-child { width: 48%; }
+.s-skeleton-lines:nth-child(even) i:first-child { width: 72%; }
+.s-skeleton-search, .s-skeleton-models i, .s-skeleton-lines i {
+  background: linear-gradient(105deg, var(--selected) 36%, var(--field-line) 49%, var(--selected) 62%) 100% 0 / 250% 100%;
+}
+.s-empty-state {
+  display: grid; justify-items: center; gap: 14px; padding: 26px 12px;
+  text-align: center; overflow-wrap: anywhere; color: var(--text-1);
+}
+.sp-shell > .s-empty-state, .sp-right-pane > .s-empty-state { margin: auto; }
+.sp-stream-inner:has(> .s-empty-state:only-child) { display: grid; align-items: center; min-height: 100%; }
+.s-empty-title { font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: var(--weight-strong); }
+.s-empty-state .s-empty-hint { margin-top: 5px; color: var(--text-3); font-size: var(--text-sm); line-height: var(--leading-sm); }
+.s-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.s-empty-art { display: grid; width: 90px; height: 58px; place-items: center; margin-bottom: 3px; }
+.s-empty-art span {
+  grid-area: 1 / 1; display: grid; place-items: center; width: 42px; height: 50px;
+  background: var(--raised); box-shadow: var(--inset-edge), var(--shadow-s);
+  border-radius: 10px; transform-origin: 50% 100%; color: var(--text-2);
+}
+.s-empty-art span:first-child { transform: translate(-12px, 1px) rotate(-18deg); opacity: .58; }
+.s-empty-art span:nth-child(2) { transform: translate(12px, 1px) rotate(18deg); opacity: .76; }
+.s-empty-art span:last-child { transform: translateY(-4px); background: var(--surface); box-shadow: var(--inset-edge), var(--shadow-m); }
+.sp-task-list .s-empty-title { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-regular); }
+.sp-project-empty { display: flex; align-items: center; justify-content: space-between; padding: 2px 0 2px 24px; color: var(--text-3); font-size: var(--text-sm); line-height: var(--leading-sm); }
+.sp-composer-action:enabled, .sp-btn-ink { box-shadow: var(--inset-edge), var(--shadow-s); }
+.sp-theme-options button[aria-pressed=true], .sp-filter-pill.is-active {
+  background: var(--action-fill); color: var(--action-ink); box-shadow: var(--inset-edge), var(--shadow-s);
+}
+.sp-theme-options button:enabled:hover[aria-pressed=true], .sp-filter-pill.is-active:hover { background: #ededee; }
+.s-reveal > span { display: inline-block; white-space: pre; }
+.cs-disclosure-row > svg { flex: none; transform: rotate(-90deg); }
+.cs-disclosure-row[aria-expanded=true] > svg { transform: rotate(0); }
+.cs-live { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--text-3); }
+
+@keyframes studio-rise { from { opacity: 0; translate: 0 5px; } }
+@keyframes studio-ink { from { opacity: .15; filter: blur(2px); } }
+@keyframes studio-fade { from { opacity: 0; } }
+@keyframes studio-pop { from { opacity: 0; scale: .96; } }
+@keyframes studio-expand { from { scale: 1 0; } }
+@keyframes studio-unfold { from { transform: translateY(3px) rotate(0); opacity: 0; } }
+@keyframes studio-shimmer { to { background-position: 0 0; } }
+@keyframes studio-signal { 0%, 75%, 100% { scale: 1 .45; opacity: .45; } 34% { scale: 1 1; opacity: 1; } }
+
+/* Animate on mount or a state change. Polling never replays the existing history. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-wallpaper { animation: studio-fade 300ms var(--ease); }
+  .sp-brand-mark, .sp-left-pane, .sp-model-node, .sp-quota-ring-btn, .sp-run-row,
+  .sp-stream-header, .sp-composer-dock, .sp-project-head, .sp-project-empty,
+  .s-empty-state, .s-modal-header, .s-modal-body, .s-command-item, .s-empty-actions,
+  .s-field, .s-action-tile, .s-spec-preview, .s-tab, .sp-settings-form fieldset {
+    animation: studio-rise 250ms var(--ease) backwards;
+  }
+  .s-reveal > span, .sp-stream-title, .sp-settings-header h2, .s-empty-title,
+  .s-empty-hint, .sp-run-empty, .sp-project-name, .s-modal-header h2 {
+    animation: studio-ink 240ms var(--ease) backwards;
+  }
+  .sp-quota-ring-btn:nth-child(2), .sp-model-node:nth-of-type(2),
+  .s-command-item:nth-child(2), .s-empty-hint, .s-modal-body { animation-delay: 35ms; }
+  .sp-quota-ring-btn:nth-child(3), .sp-model-node:nth-of-type(3),
+  .s-command-item:nth-child(n+3), .s-empty-actions, .sp-composer-dock { animation-delay: 70ms; }
+  .sp-task-row { animation: studio-rise 220ms var(--ease) var(--row-delay, 0ms) backwards; }
+  .sp-task-row.is-selected::before { animation: studio-expand 190ms var(--ease); }
+  .s-empty-art span { animation: studio-unfold 360ms var(--ease) backwards; }
+  .s-empty-art span:last-child { animation-delay: 35ms; }
+  .s-menu, .s-tip, .sp-back-latest, .s-search-clear, .sp-inline-error,
+  .sp-composer-action:enabled, .s-toggle:checked::after { animation: studio-pop 160ms var(--ease); }
+  .s-menu [role=option], .sp-collapse[data-open=true] > div,
+  .cs-stream, .cs-live, .s-status-pill, .cs-block[data-incoming] { animation: studio-fade 185ms var(--ease); }
+  .cs-stream > .cs-block[data-reveal] .md-root > :nth-last-child(-n+4) {
+    animation: studio-fade 210ms var(--ease) backwards;
+  }
+  .cs-stream > .cs-block[data-reveal] .md-root > :nth-last-child(2) { animation-delay: 36ms; }
+  .cs-stream > .cs-block[data-reveal] .md-root > :last-child { animation-delay: 64ms; }
+  .s-workspace-loading, .s-conversation-loading { animation: studio-fade 180ms ease-out 110ms backwards; }
+  .s-skeleton-search, .s-skeleton-models i, .s-skeleton-lines i { animation: studio-shimmer 1.65s ease-in-out infinite; }
+  .s-signal i { animation: studio-signal 1.12s ease-in-out infinite; }
+  .s-signal i:nth-child(2) { animation-delay: .11s; }
+  .s-signal i:nth-child(3) { animation-delay: .22s; }
+  .s-ui button {
+    transition: var(--surface-transition), color 140ms var(--ease), box-shadow 160ms var(--ease), scale 140ms var(--ease);
+  }
+  .s-ui button:enabled:active:not([aria-disabled=true]) { scale: .975; }
+  .s-ui :is(.sp-icon-btn, .sp-composer-action, .sp-project-add-btn, .s-icon-button):enabled:active { scale: .92; }
+  .cs-disclosure-row > svg, .sp-advanced-toggle svg { transition: transform 180ms var(--ease); }
+  .sp-model-node svg path, .sp-project-add-btn svg path, .sp-composer-action svg, .sp-settings-trigger svg > *,
+  .s-action-tile-icon, .s-button-content, .md-copy-btn svg { transition: translate 170ms var(--ease), scale 170ms var(--ease); }
+  .sp-project-add-btn svg path, .sp-settings-trigger svg > * { transform-origin: center; }
+  .sp-model-node:hover svg path, .sp-project-add-btn:hover svg path, .sp-settings-trigger:hover svg > * { scale: 1.09; }
+  .sp-composer-action:enabled:hover svg, .s-action-tile:enabled:hover .s-action-tile-icon,
+  .s-button:enabled:hover .s-button-content, .md-copy-btn:hover svg { translate: 0 -1px; }
+}

@@ -1,0 +1,228 @@
+/* Shared studio surfaces, controls and typography. */
+@font-face {
+  font-family: "Geist";
+  src: url("../brand/geist-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --surface: #18191b;
+  --raised: #202123;
+  --elevated: #262729;
+  --border: rgb(255 255 255 / 6%);
+  --border-2: rgb(255 255 255 / 15%);
+  --control-edge: rgb(255 255 255 / 12%);
+  --focus: #a3a3a3;
+  --text-1: #dbdcde;
+  --text-2: #b4b5b8;
+  --text-3: #98999c;
+  --hue-beam: #3b82f6;
+  --hue-ember: #d97757;
+  --hue-signal: #10b981;
+  --triad-beam: var(--hue-beam);
+  --danger: color-mix(in srgb, var(--hue-ember), var(--text-1) 24%);
+  --accent-gemini: #c6c6c6;
+  --accent-claude: #ababab;
+  --accent-codex: #959595;
+  --panel-frost: blur(14px);
+  --action-fill: #fff;
+  --action-ink: #191a1c;
+  --selection-mark: var(--hue-beam);
+  --panel: rgb(30 31 34 / 60%);
+  --panel-raised: rgb(43 44 47 / 58%);
+  --panel-field: rgb(255 255 255 / 5%);
+  --panel-overlay: rgb(30 31 34 / 86%);
+  --panel-edge: rgb(255 255 255 / 8%);
+  --panel-shadow: 0 8px 24px -8px rgb(0 0 0 / 32%);
+  --inset-edge: inset 0 0 0 1px var(--panel-edge);
+  --hover: rgb(255 255 255 / 4%);
+  --selected: rgb(255 255 255 / 6%);
+  --canvas: var(--bg);
+  --studio-surface: var(--surface);
+  --studio-ink: var(--text-1);
+  --studio-line: var(--border);
+  --ink: var(--text-1);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --line: var(--border);
+  --line-soft: var(--border);
+  --well: var(--elevated);
+  --well-2: var(--bg);
+  --user-bubble: color-mix(in srgb, var(--elevated) 64%, transparent);
+  --quota-secondary: var(--text-3);
+  --quota-track: #373737;
+  --cobalt: var(--text-1);
+  --ice: var(--elevated);
+  --ice-hover: color-mix(in srgb, var(--text-1) 4%, var(--ice));
+  --halo: var(--text-3);
+  --ok: var(--text-2);
+  --warn: var(--text-2);
+  --err: var(--danger);
+  --info: var(--text-2);
+  --dot: var(--border-2);
+  --on-cobalt: var(--bg);
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 20px;
+  --r-pill: 999px;
+  --r-tile: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Shared across themes. Keep each size paired with its line box. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --text-sm: 12px;
+  --leading-sm: 16px;
+  --text-md: 13px;
+  --leading-md: 20px;
+  --text-lg: 14px;
+  --leading-lg: 22px;
+  --text-xl: 16px;
+  --leading-xl: 24px;
+  --tracking-xl: -0.01em;
+
+  /* Compatibility aliases. New components use the four size pairs above. */
+  --text-meta: var(--text-sm);
+  --text-compact: var(--text-sm);
+  --text-code: var(--text-sm);
+  --text-ui: var(--text-md);
+  --text-body: var(--text-lg);
+  --text-stream: var(--text-lg);
+  --text-md-h3: var(--text-lg);
+  --text-md-h4: var(--text-lg);
+  --text-quote: var(--text-lg);
+  --text-panel: var(--text-xl);
+  --text-brand: var(--text-xl);
+  --text-display: var(--text-xl);
+  --text-md-h1: var(--text-xl);
+  --text-md-h2: var(--text-xl);
+  --leading-meta: var(--leading-sm);
+  --leading-compact: var(--leading-sm);
+  --leading-code: var(--leading-md);
+  --leading-ui: var(--leading-md);
+  --leading-body: var(--leading-lg);
+  --leading-stream: var(--leading-lg);
+  --leading-panel: var(--leading-xl);
+
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-stage: 32px;
+  --stage-node: 48px;
+  --text-task: 17px;
+  --topbar-height: 56px;
+  --t-breath: 1800ms;
+  --t-flow: 1400ms;
+  --hit-inline: 24px;
+  --control-height: 32px;
+  --shadow-s: 0 1px 3px rgb(0 0 0 / 6%);
+  --shadow-m: 0 5px 18px rgb(0 0 0 / 10%);
+  --shadow-l: 0 18px 64px -10px rgb(0 0 0 / 32%), 0 3px 12px rgb(0 0 0 / 9%);
+  --scrim: rgba(0, 0, 0, .5);
+  --stroke-hair: 1px;
+  --stroke-edge: 1px;
+  --stroke-lead: 2px;
+  --content-width: 1040px;
+  --rail-width: 220px;
+  --gutter: 16px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-micro: 120ms;
+  --surface-transition: background-color var(--t-micro) var(--ease), border-color var(--t-micro) var(--ease);
+  --t-norm: 200ms;
+  --t-macro: 320ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --elevated: #f1f1f1;
+  --raised: #ffffff;
+  --border: rgb(32 32 32 / 9%);
+  --border-2: rgb(0 0 0 / 15%);
+  --control-edge: rgb(32 32 32 / 26%);
+  --focus: #626262;
+  --panel: rgb(244 245 247 / 62%);
+  --panel-raised: rgb(255 255 255 / 60%);
+  --panel-field: rgb(255 255 255 / 54%);
+  --panel-overlay: rgb(255 255 255 / 80%);
+  --panel-edge: rgb(24 24 24 / 8%);
+  --panel-shadow: 0 2px 5px rgb(24 24 24 / 3%), 0 10px 26px -12px rgb(24 24 24 / 12%);
+  --hover: rgb(32 32 32 / 3.5%);
+  --selected: rgb(32 32 32 / 6%);
+  --quota-track: #e3e3e3;
+  --text-1: #18191c;
+  --text-2: #46484d;
+  --text-3: #60636a;
+  --hue-beam: #2563eb;
+  --hue-ember: #d97757;
+  --hue-signal: #10b981;
+  --danger: color-mix(in srgb, var(--hue-ember), var(--text-1) 36%);
+  --accent-gemini: #53565b;
+  --accent-claude: #686a6f;
+  --accent-codex: #797b80;
+  --shadow-s: 0 1px 3px rgb(24 24 24 / 5%);
+  --shadow-l: 0 14px 40px -12px rgb(24 24 24 / 16%), 0 2px 6px rgb(24 24 24 / 5%);
+  --scrim: rgba(10, 10, 11, .2);
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root, :root[data-theme] {
+    --panel-frost: none;
+    --panel: var(--surface);
+    --panel-raised: var(--raised);
+    --panel-field: var(--elevated);
+    --panel-overlay: var(--raised);
+      --user-bubble: var(--elevated);
+  }
+}
+
+.s-ui {
+  --ink: var(--studio-ink);
+  --line: var(--studio-line);
+  color: var(--ink);
+  accent-color: var(--text-2);
+  font: var(--weight-regular) var(--text-lg)/var(--leading-lg) var(--font-sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.s-ui, .s-ui *, .s-ui::before, .s-ui::after, .s-ui *::before, .s-ui *::after { box-sizing: border-box; }
+.s-ui :where(svg) { flex-shrink: 0; }
+.s-ui :where(button, input, textarea, select) { font: inherit; color: inherit; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.s-ui :where(button, input, select, textarea, [role='option']) { transition: var(--surface-transition); }
+.s-ui ::selection { background-color: color-mix(in srgb, var(--ink) 18%, var(--raised)); color: var(--ink); }
+.s-ui :where(button, a, input, textarea, select, [tabindex]):focus-visible,
+.s-ui:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.s-ui :where(h1, h2, h3, h4, h5, h6, p) { margin: 0; }
+.s-ui :where(h1, h2, h3, h4, h5, h6) { font-size: var(--text-lg); line-height: var(--leading-lg); }
+.s-ui :where(small) { font-size: var(--text-sm); line-height: var(--leading-sm); }
+.s-ui :where(h1, h2, h3, h4, h5, h6, strong, b, th) { font-weight: var(--weight-strong); }
+.s-display, .s-h1, .s-h2, .s-h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-strong);
+}
+/* Public heading helpers keep the same sizing as Markdown. Dialog titles use .s-h2. */
+.s-display, .s-h1 { font-size: var(--text-xl); line-height: var(--leading-xl); letter-spacing: var(--tracking-xl); }
+.s-h2, .s-h3 { font-size: var(--text-lg); line-height: var(--leading-lg); }
+.s-display { font-variant-numeric: tabular-nums; }
+.s-small { font-size: var(--text-md); line-height: var(--leading-md); font-weight: var(--weight-regular); }
+.s-caption { font-size: var(--text-sm); line-height: var(--leading-sm); }
+.s-muted { color: var(--ink-2); }
+.s-tertiary { color: var(--ink-3); }
+.s-mono { font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-sm); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.s-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

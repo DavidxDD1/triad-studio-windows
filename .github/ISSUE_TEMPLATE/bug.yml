@@ -1,0 +1,24 @@
+name: 问题反馈
+description: 提交可复现的功能问题，请将安全问题私下报告。
+body:
+  - type: markdown
+    attributes:
+      value: 请移除用户名、路径、凭据、对话及项目私密信息。不要上传原始日志。
+  - type: input
+    id: env
+    attributes:
+      label: 系统、浏览器、Node、CLI 与 Triad Studio 版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 脱敏后的复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 预期结果和实际表现
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+{
+  "name": "triad-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite --host 127.0.0.1 --port 5175",
+    "dev:server": "tsc -p tsconfig.server.json && node -e \"process.env.TRIAD_DEV='1'; import('./dist-server/index.js')\"",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "typecheck": "npm run check:ui && tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "start": "node dist-server/index.js",
+    "check:ui": "node scripts/check-ui.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "build:site": "node scripts/site.mjs",
+    "site": "node scripts/site.mjs --serve",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "marked": "^17.0.6",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.35",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "A local workspace for Gemini, Claude and Codex"
+}

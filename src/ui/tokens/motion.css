@@ -1,0 +1,43 @@
+@keyframes s-pulse {
+  from { transform: scale(1); opacity: .4; }
+  to { transform: scale(1.26); opacity: 0; }
+}
+@keyframes s-handoff {
+  from { background-position-x: -25%; }
+  to { background-position-x: 125%; }
+}
+@keyframes s-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes s-return {
+  from { right: 100%; opacity: .8; }
+  to { right: 0; opacity: 0; }
+}
+
+/* Both modes keep the direction and working state visible without motion. */
+:root[data-reduced-motion='true'] .s-ui,
+:root[data-reduced-motion='true'] .s-ui *,
+:root[data-reduced-motion='true'] .s-ui::before,
+:root[data-reduced-motion='true'] .s-ui::after,
+:root[data-reduced-motion='true'] .s-ui *::before,
+:root[data-reduced-motion='true'] .s-ui *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-reduced-motion='true'] .s-flow-dash { display: none; }
+:root[data-reduced-motion='true'] .s-pulse-ring { opacity: .4; transform: none; }
+:root[data-reduced-motion='true'] .s-return-dot { opacity: .6; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-flow: 0ms; --t-breath: 0ms; --t-macro: 0ms; }
+  .s-ui, .s-ui *, .s-ui::before, .s-ui::after, .s-ui *::before, .s-ui *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .s-flow-dash { display: none; }
+  .s-pulse-ring { opacity: .4; transform: none; }
+  .s-return-dot { opacity: .6; }
+}

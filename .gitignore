@@ -1,0 +1,17 @@
+/work/
+/releases/
+node_modules/
+dist/
+dist-server/
+site-dist/
+.work/
+.studio-test-*/
+*.log
+.env*
+.DS_Store
+*.pem
+*.key
+*.local
+.playwright/
+test-results/
+coverage/

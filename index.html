@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triad Studio</title>
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/triad-32.png?v=3" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/triad.svg?v=3" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("studio-theme") === "light" ? "light" : "dark";
+      } catch { document.documentElement.dataset.theme = "dark"; }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

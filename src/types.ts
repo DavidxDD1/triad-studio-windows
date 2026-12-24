@@ -1,0 +1,174 @@
+export interface StudioConfig {
+  permissions: {
+    fullAccess: boolean;
+    geminiTurbo: boolean;
+    codexAutoApprove: boolean;
+    claudeAutoApprove?: boolean;
+    codexReadOnly?: boolean;
+  };
+  gemini: {
+    model: string;
+    effort: string;
+  };
+  claude: {
+    model: string;
+    effort: string;
+    defaultModel: string;
+    heavyModel: string;
+    fallbackModel: string;
+    warnThresholdPercent: number;
+    blockThresholdPercent: number;
+    maxTimeoutSeconds: number;
+  };
+  codex: {
+    model: string;
+    effort: string;
+  };
+  quotaCacheTtlSeconds: number;
+  studioPort: number;
+  observatoryUrl: string;
+}
+
+export type WorkflowAgent = "gemini" | "claude" | "codex";
+export interface ProjectWorkflowStep { id: string; agent: WorkflowAgent; enabled: boolean; }
+export interface ProjectWorkflow { version: 1; steps: ProjectWorkflowStep[]; maxRounds: number; maxDurationMinutes: number; }
+
+export interface ModelOption {
+  value: string;
+  label: string;
+  efforts: string[];
+}
+
+export interface ModelsCatalog {
+  fetchedAt: string;
+  codexCliVersion: string | null;
+  latestCodexModel: string | null;
+  gemini: ModelOption[];
+  claude: ModelOption[];
+  codex: ModelOption[];
+}
+
+export interface QuotaSnapshot {
+  sampledAt: string;
+  fromCache: boolean;
+  gemini: {
+    ok: boolean;
+    fiveHourRemaining: number | null;
+    fiveHourResetsAt: string | null;
+    weeklyRemaining: number | null;
+    weeklyResetsAt: string | null;
+    error: string | null;
+  };
+  claude: { ok: boolean; balance: number | null; currency: string; error: string | null };
+  codex: {
+    ok: boolean;
+    remainingPercent: number | null;
+    usedPercent: number | null;
+    windowMinutes: number | null;
+    resetsAt: string | null;
+    secondaryRemainingPercent: number | null;
+    secondaryWindowMinutes: number | null;
+    planType: string | null;
+    creditsBalance: number | null;
+    sampledAt: string | null;
+    sourceFile: string | null;
+    error: string | null;
+  };
+
+}
+
+export interface ActiveRun {
+  conversationId?: string;
+  studioTurnId?: string;
+  id: string;
+  agent: "gemini" | "codex" | "claude";
+  from: "gemini" | "codex" | "claude";
+  to: "gemini" | "codex" | "claude";
+  domain: string;
+  model: string;
+  summary: string;
+  cwd: string;
+  startedAt: string;
+  source: "codex-job" | "tri-body-active" | "simulation";
+  provider?: "official" | "clidex" | "agy";
+}
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  cwd: string;
+  status: "needs_human" | "running" | "completed" | "idle";
+  counts: {
+    total: number;
+    running: number;
+    needsHuman: number;
+    completed: number;
+  };
+  lastActivityAt: string | null;
+  custom?: boolean;
+}
+
+export interface LedgerEntry {
+  studioTurnId?: string;
+  participants?: ActiveRun["agent"][];
+  runningCodexIds?: string[];
+  legacyReadStamp?: string;
+  id: string;
+  timestamp: string;
+  from: "gemini" | "codex" | "claude";
+  to: "gemini" | "codex" | "claude";
+  channel: "gemini" | "codex" | "claude";
+  domain: string;
+  kind: string;
+  model: string;
+  status: "queued" | "running" | "completed" | "failed" | "blocked" | "cancelled";
+  needsHuman: boolean;
+  projectId: string;
+  projectName: string;
+  summary: string;
+  cwd: string;
+  durationMs: number | null;
+  quotaRemaining: number | null;
+  guardNote: string | null;
+  detailSource: { type: "codex-job" | "consult" | "event"; id: string; path?: string } | null;
+  simulated?: boolean;
+  provider?: "official" | "clidex" | "agy";
+}
+
+export interface StudioSnapshot {
+  generatedAt: string;
+  config: StudioConfig;
+  quota: QuotaSnapshot;
+  projects: ProjectSummary[];
+  activeRuns: ActiveRun[];
+  ledger: LedgerEntry[];
+  stats: {
+    totalDispatches: number;
+    codexRuns: number;
+    claudeConsults: number;
+    blockedConsults: number;
+    activeCodex: number;
+    activeClaude: number;
+  };
+  simulationActive: boolean;
+}
+
+export interface EntryDetail {
+  ok: boolean;
+  title: string;
+  meta: Record<string, unknown>;
+  body: string;
+  filePath?: string;
+}
+
+export interface AttachmentRef {
+  id: string;
+  name: string;
+  mimeType: string;
+  size: number;
+  kind: "image" | "audio" | "file";
+  path: string;
+  url: string;
+  durationSeconds?: number;
+}
+
