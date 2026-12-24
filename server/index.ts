@@ -2,11 +2,13 @@ import { chatId, chooseProjectFolder, projectFolder, readChat } from "./chats.js
 import { canDictate, transcribe } from "./dictation.js";
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
+import { spawn, spawnSync } from "node:child_process";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocket, WebSocketServer } from "ws";
 import { CLAUDE_DEFAULTS } from "../runtime/scripts/claude-models.mjs";
+import { resolveAgyBin, resolveClidexBin, resolveCodexBin } from "../runtime/scripts/cli.mjs";
 
 import {
   CODEX_JOBS_DIR,
@@ -42,6 +44,65 @@ const DIST_DIR = path.resolve(__dirname, "..", "dist");
 
 const PORT = Number(process.env.PORT || readConfig().studioPort || 4325);
 const HOST = "127.0.0.1";
+
+const CLI_LOGIN_COMMANDS = {
+  agy: "agy login",
+  clidex: "clidex init",
+  codex: "codex login"
+} as const;
+
+type CliProvider = keyof typeof CLI_LOGIN_COMMANDS;
+
+function resolveExecutable(bin: string): string | null {
+  if (path.isAbsolute(bin) && fs.existsSync(bin)) return bin;
+  try {
+    const command = process.platform === "win32" ? "where.exe" : "which";
+    const result = spawnSync(command, [bin], { encoding: "utf8", windowsHide: true });
+    const first = result.stdout?.split(/\r?\n/).map(line => line.trim()).find(Boolean);
+    return first || null;
+  } catch {
+    return null;
+  }
+}
+
+function collectCliStatus() {
+  const rows = [
+    { provider: "agy" as const, label: "Gemini · agy", bin: resolveAgyBin(), hint: "使用 agy login 完成本机登录" },
+    { provider: "clidex" as const, label: "Claude · Clidex", bin: resolveClidexBin(), hint: "使用 clidex init 完成本机配置" },
+    { provider: "codex" as const, label: "Codex · 官方 CLI", bin: resolveCodexBin(), hint: "使用 codex login 完成本机登录" }
+  ];
+  return {
+    generatedAt: new Date().toISOString(),
+    items: rows.map(row => {
+      const executable = resolveExecutable(row.bin);
+      return {
+        provider: row.provider,
+        label: row.label,
+        path: executable,
+        available: Boolean(executable),
+        loginCommand: CLI_LOGIN_COMMANDS[row.provider],
+        hint: row.hint
+      };
+    })
+  };
+}
+
+function openCliLogin(provider: unknown): { ok: true; command: string } | { ok: false; error: string } {
+  if (typeof provider !== "string" || !(provider in CLI_LOGIN_COMMANDS)) return { ok: false, error: "无效的 CLI" };
+  const command = CLI_LOGIN_COMMANDS[provider as CliProvider];
+  if (process.platform !== "win32") return { ok: false, error: "登录引导目前只支持 Windows PowerShell" };
+  try {
+    const child = spawn("powershell.exe", ["-NoExit", "-ExecutionPolicy", "Bypass", "-Command", command], {
+      detached: true,
+      stdio: "ignore",
+      windowsHide: false
+    });
+    child.unref();
+    return { ok: true, command };
+  } catch {
+    return { ok: false, error: "无法打开 PowerShell" };
+  }
+}
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -163,6 +224,16 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/api/health" && req.method === "GET") {
       sendJson(res, 200, { ok: true, service: "triad-studio", version: 2, port: PORT, pid: process.pid,
         launcher: process.env.TRIAD_LAUNCHER || null, busy: hasPendingWorkflows() });
+      return;
+    }
+    if (pathname === "/api/cli-status" && req.method === "GET") {
+      sendJson(res, 200, collectCliStatus());
+      return;
+    }
+    if (pathname === "/api/cli-login" && req.method === "POST") {
+      const body = await readBody(req) as { provider?: unknown };
+      const result = openCliLogin(body.provider);
+      sendJson(res, result.ok ? 200 : 400, result);
       return;
     }
 

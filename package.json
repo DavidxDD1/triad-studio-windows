@@ -9,6 +9,9 @@
     "build": "vite build && tsc -p tsconfig.server.json",
     "typecheck": "npm run check:ui && tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "start": "node dist-server/index.js",
+    "desktop": "electron .",
+    "desktop:dev": "npm run build && electron .",
+    "desktop:pack": "npm run build && electron-builder --win nsis portable",
     "check:ui": "node scripts/check-ui.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "doctor": "node scripts/doctor.mjs",
@@ -28,6 +31,8 @@
     "@types/react-dom": "^19.0.0",
     "@types/ws": "^8.5.14",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0",
     "marked": "^17.0.6",
     "playwright": "^1.65.2",
     "postcss": "^8.5.35",
@@ -38,5 +43,49 @@
   "engines": {
     "node": ">=24"
   },
-  "description": "A local workspace for Gemini, Claude and Codex"
+  "description": "A local workspace for Gemini, Claude and Codex",
+  "author": "Triad Studio contributors",
+  "main": "desktop/main.mjs",
+  "build": {
+    "appId": "dev.triad.studio",
+    "productName": "Triad Studio",
+    "asar": true,
+    "asarUnpack": [
+      "dist/**",
+      "dist-server/**",
+      "runtime/**",
+      "node_modules/ws/**"
+    ],
+    "files": [
+      "desktop/**",
+      "dist/**",
+      "dist-server/**",
+      "runtime/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "releases"
+    },
+    "win": {
+      "target": [
+        {"target": "nsis", "arch": ["x64"]},
+        {"target": "portable", "arch": ["x64"]}
+      ],
+      "artifactName": "Triad-Studio-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Triad-Studio-${version}-Setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Triad-Studio-${version}-Portable-${arch}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@40.0.0": true,
+    "esbuild@0.25.12": true
+  }
 }

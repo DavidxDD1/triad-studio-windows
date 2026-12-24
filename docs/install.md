@@ -2,6 +2,17 @@
 
 此版本优先支持原生 Windows。使用这份定制源码，从上游重新下载的版本可能没有相同功能。建议在受信任的桌面环境使用 Chrome 或 Edge。
 
+## 使用 Windows EXE
+
+发布目录会提供两个文件。
+
+- `Triad-Studio-*-Setup-x64.exe` 是安装版，会创建桌面和开始菜单快捷方式。
+- `Triad-Studio-*-Portable-x64.exe` 是便携版，解压或复制后直接运行。
+
+EXE 自带桌面运行时，不要求额外安装 Node.js。agy、Clidex 和官方 Codex CLI 仍需单独安装并登录。首次启动会检测三个 CLI，缺少某个 CLI 时可以继续使用其他模型，并可从向导打开 PowerShell 完成本机登录。
+
+关闭桌面窗口会停止本地服务并退出应用。项目流程仍保存在项目目录的 `.triad/workflow.json`，Clidex 继续读取本机 `clidex init` 配置。
+
 ## 准备工具
 
 - 从 [Node.js 官网](https://nodejs.org/en/download) 安装 24.x，重新打开 PowerShell。确认 `node -v`、`npm -v` 和 `npx -v` 正常。

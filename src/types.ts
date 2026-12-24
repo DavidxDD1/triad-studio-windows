@@ -153,6 +153,20 @@ export interface StudioSnapshot {
   simulationActive: boolean;
 }
 
+export interface CliStatusItem {
+  provider: "agy" | "clidex" | "codex";
+  label: string;
+  path: string | null;
+  available: boolean;
+  loginCommand: string;
+  hint: string;
+}
+
+export interface CliStatusPayload {
+  generatedAt: string;
+  items: CliStatusItem[];
+}
+
 export interface EntryDetail {
   ok: boolean;
   title: string;

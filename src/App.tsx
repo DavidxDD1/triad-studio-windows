@@ -8,7 +8,8 @@ import { InlineQuotaStrip } from "./components/InlineQuotaStrip";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { useTaskUnread } from "./components/useTaskUnread";
 import { TaskListPane } from "./components/TaskListPane";
-import type { StudioConfig, StudioSnapshot } from "./types";
+import { CliOnboarding } from "./components/CliOnboarding";
+import type { CliStatusPayload, StudioConfig, StudioSnapshot } from "./types";
 import {
   Tooltip,
   CommandPalette,
@@ -71,6 +72,8 @@ export default function App() {
     try { localStorage.setItem("studio-wallpaper", wallpaper); } catch { /* In-memory preference only. */ }
   }, [wallpaper]);
   const [loadError, setLoadError] = useState("");
+  const [cliStatus, setCliStatus] = useState<CliStatusPayload | null>(null);
+  const [cliOnboardingOpen, setCliOnboardingOpen] = useState(false);
 
   const drag = useRef<{ pointer: number; x: number; width: number } | null>(null);
   const clampWidth = (value: number) => Math.max(300, Math.min(420, value));
@@ -137,6 +140,29 @@ export default function App() {
       ws?.close();
     };
   }, [fetchSnapshot]);
+
+  useEffect(() => {
+    if (!connected || !/Electron/i.test(navigator.userAgent)) return;
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await fetch("/api/cli-status", { signal: controller.signal });
+        if (!response.ok) return;
+        const next = await response.json() as CliStatusPayload;
+        if (controller.signal.aborted) return;
+        setCliStatus(next);
+        if (storedPreference("triad-cli-onboarding-v1", "") !== "done") setCliOnboardingOpen(true);
+      } catch {
+        // The workbench remains usable when the optional status check fails.
+      }
+    })();
+    return () => controller.abort();
+  }, [connected]);
+
+  const finishCliOnboarding = useCallback(() => {
+    try { localStorage.setItem("triad-cli-onboarding-v1", "done"); } catch { /* session only */ }
+    setCliOnboardingOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!snapshot) return;
@@ -277,6 +303,7 @@ export default function App() {
       {settingsOpen && <SettingsPanel anchor={settingsTrigger} onClose={() => setSettingsOpen(false)}
         wallpaper={wallpaper} onWallpaperChange={setWallpaper}
         config={snapshot?.config} onConfigSaved={handleConfigSaved} onNotify={notify} />}
+      {cliOnboardingOpen && cliStatus && <CliOnboarding status={cliStatus} onDone={finishCliOnboarding} onNotify={notify} />}
       <CommandPalette commands={commands} open={paletteOpen} onOpenChange={setPaletteOpen} />
       {toast && <StatusPill key={toast.id} icon={toast.icon === "!" ? <Icon name="warning" size="sm" /> : toast.icon} onDismiss={() => setToast(null)}>{toast.text}</StatusPill>}
     </div>

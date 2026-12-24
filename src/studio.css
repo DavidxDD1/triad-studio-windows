@@ -421,6 +421,16 @@ h1, h2, h3, legend { text-wrap: balance; }
 }
 .sp-settings-footer { padding: 12px var(--settings-inset); border-top: 1px solid var(--border); }
 .sp-settings-footer button { flex: none; height: var(--control-height); min-width: 64px; padding-inline: 18px; }
+.sp-cli-onboarding { width: min(620px, calc(100vw - 32px)); }
+.sp-cli-list { display: grid; gap: 10px; }
+.sp-cli-item { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-s); background: var(--panel); }
+.sp-cli-item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sp-cli-state { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); color: var(--text-3); }
+.sp-cli-state.is-ready { color: var(--text-1); }
+.sp-cli-state.is-missing { color: var(--danger); }
+.sp-cli-item code { overflow-wrap: anywhere; padding: 6px 8px; border-radius: 6px; background: var(--well-2); color: var(--text-2); font: var(--text-sm)/var(--leading-sm) var(--font-mono); }
+.sp-cli-item p { margin: 0; color: var(--text-3); font-size: var(--text-sm); line-height: var(--leading-sm); }
+.sp-cli-item .sp-btn-ghost { justify-self: start; min-height: var(--control-height); }
 .s-modal.sp-sheet-modal { width: min(980px, 94vw); }
 .s-spec-preview { background: var(--panel-raised); }
 .sp-back-latest:hover { background: var(--elevated); }
